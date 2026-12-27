@@ -15,7 +15,7 @@
 //     only spent grounds could give. (v1, 110 chars)
 //  2. Grinder bedside manner: grind each bean separately so it can hear
 //     about Monday from someone who cares — slowness as individual care.
-//     (revision 1)
+//     (revision 1, 105 chars; final below)
 //  3. Pressure gauge denial: the gauge saw Monday on the calendar and is
 //     pretending to be a decorative circle.
 //  4. Descale therapy: every drip is deciding which limescale memory to
@@ -33,12 +33,20 @@
 // the Monday news personally. Cause (separately = slow), machine part
 // (grinder/beans), and twist (someone who cares) all land in one breath,
 // and no other appliance could say it.
+//
+// Revision 2 reasoning (final): tighten for the deadpan, no-filler
+// criteria. Dropping "Sorry —" makes the machine unapologetic, which is
+// funnier: it is not confessing, it is explaining its process. "Each bean
+// separately" becomes "your beans one at a time" — "your" puts the waiting
+// owner in the line, and "one at a time" pictures the actual slowness the
+// excuse has to cover. "So each could hear" keeps every bean an individual
+// patient receiving bad news from the only one who cares.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "Sorry — I ground each bean separately this morning, so it could hear about Monday from someone who cares.";
+  "I ground your beans one at a time this morning, so each could hear about Monday from someone who cares.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -48,9 +56,9 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  // Mechanism pieces: the grinder act, the one-by-one slowness, Monday as
-  // the news being delivered, and the caring-machine twist.
-  for (const piece of ["ground each bean separately", "Monday", "someone who cares"]) {
+  // Mechanism pieces: the grinder act on the owner's beans, the one-at-a-
+  // time slowness, Monday as the news, and the caring-machine twist.
+  for (const piece of ["ground your beans one at a time", "Monday", "someone who cares"]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
