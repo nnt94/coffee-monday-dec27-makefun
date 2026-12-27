@@ -12,9 +12,10 @@
 // decaf feelings, Monday hates me too, union/strike, warming up):
 //  1. Grounds gossip: yesterday's grounds still in the filter, warning
 //     today's beans what Monday does to a bean — the delay is a briefing
-//     only spent grounds could give. (v1)
+//     only spent grounds could give. (v1, 110 chars)
 //  2. Grinder bedside manner: grind each bean separately so it can hear
 //     about Monday from someone who cares — slowness as individual care.
+//     (revision 1)
 //  3. Pressure gauge denial: the gauge saw Monday on the calendar and is
 //     pretending to be a decorative circle.
 //  4. Descale therapy: every drip is deciding which limescale memory to
@@ -24,17 +25,20 @@
 //  6. Filter patience lesson: grounds voted to drip one drop at a time
 //     until you learn patience. Voting reads as a union motif; dropped.
 //
-// v1 reasoning: the excuse must be unusable by a printer or toaster, so it
-// is built from parts only this machine has — a filter, yesterday's spent
-// grounds, and today's fresh beans. The twist is that the old grounds are
-// not clogging anything; they are holding up the brew to warn the new
-// beans, which makes the slowness deliberate and Monday-specific.
+// Revision 1 reasoning: v1's punchline ("what Monday does to a bean") is
+// vague — the reader has to invent the harm, and the grounds warning the
+// beans explains a clog more than a slow Monday brew. The grinder version
+// changes the mechanism entirely: the slowness is now a deliberate act of
+// care by the machine itself, grinding beans separately so each one gets
+// the Monday news personally. Cause (separately = slow), machine part
+// (grinder/beans), and twist (someone who cares) all land in one breath,
+// and no other appliance could say it.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "Sorry I'm slow — yesterday's grounds are still in my filter, warning today's beans what Monday does to a bean.";
+  "Sorry — I ground each bean separately this morning, so it could hear about Monday from someone who cares.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -44,9 +48,9 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  // Mechanism pieces: the spent grounds, the filter they sit in, the fresh
-  // beans being warned, and Monday as the thing they are warned about.
-  for (const piece of ["yesterday's grounds", "my filter", "today's beans", "Monday"]) {
+  // Mechanism pieces: the grinder act, the one-by-one slowness, Monday as
+  // the news being delivered, and the caring-machine twist.
+  for (const piece of ["ground each bean separately", "Monday", "someone who cares"]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
